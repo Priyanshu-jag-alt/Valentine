@@ -1,88 +1,625 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Will you be my Valentine?</title>
 
-  <!-- Confetti library -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
-  <style>
-    :root {
-      --bg1: #ffd6e7;
-      --bg2: #ffeef6;
-      --card: #ffffffcc;
-      --yes: #ff3b7a;
-      --yesHover: #ff1f68;
-    }
+<title>Eicha's Little World ❤️</title>
 
-    * {
-      box-sizing: border-box;
-    }
+<style>
 
-    body {
-      margin: 0;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
-      font-family: system-ui, sans-serif;
-      overflow: hidden;
-      padding: 16px;
-    }
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
 
-    /* FULL-SCREEN CONFETTI CANVAS */
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 9999;
-    }
+body{
+font-family:Arial,sans-serif;
+overflow:hidden;
+background:#7d0712;
+}
 
-    .card {
-      width: min(720px, 92vw);
-      padding: 26px 22px;
-      background: var(--card);
-      backdrop-filter: blur(10px);
-      border-radius: 22px;
-      text-align: center;
-      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.15);
-    }
+.scene{
+display:none;
+width:100vw;
+height:100vh;
+background:#fffdf2;
+position:relative;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden;
+}
 
-    .art {
-      width: min(260px, 80vw);
-      margin: 0 auto 10px;
-      display: block;
-      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.12));
-    }
+.scene.show{
+display:flex;
+animation:scene .7s;
+}
 
-    h1 {
-      font-size: clamp(26px, 4vw, 44px);
-      margin: 12px 0 18px;
-    }
+@keyframes scene{
+from{
+opacity:0;
+transform:scale(.9);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
 
-    .button-zone {
-      position: relative;
-      width: min(520px, 92%);
-      height: 150px;
-      margin: 0 auto;
-      touch-action: none;
-    }
+.paper{
+position:absolute;
+inset:15px;
+border:4px solid #8e0a17;
+background-color:#fffdf2;
+background-image:
+linear-gradient(#ddd 1px,transparent 1px),
+linear-gradient(90deg,#ddd 1px,transparent 1px);
+background-size:28px 28px;
+}
 
-    button {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      padding: 16px 24px;
-      font-size: 18px;
-      font-weight: 800;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 0.12s ease, background 0.12s ease
+.content{
+z-index:5;
+padding:20px;
+}
+
+h1{
+font-size:clamp(40px,10vw,75px);
+color:#8d0b17;
+font-family:Georgia,serif;
+margin-bottom:15px;
+}
+
+p{
+font-size:22px;
+line-height:1.5;
+color:#481b20;
+max-width:650px;
+margin:auto;
+}
+
+.btn{
+margin:25px 8px;
+padding:15px 28px;
+border:0;
+background:#990d1b;
+color:white;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.btn:hover{
+transform:scale(1.08);
+}
+
+/* ENVELOPE */
+
+.mail{
+font-size:160px;
+animation:float 2s infinite;
+cursor:pointer;
+}
+
+@keyframes float{
+50%{transform:translateY(-12px)}
+}
+
+/* GIFTS */
+
+.choices{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+margin:30px;
+}
+
+.choice{
+font-size:90px;
+cursor:pointer;
+transition:.3s;
+}
+
+.choice:hover{
+transform:scale(1.2) rotate(5deg);
+}
+
+/* QUESTION */
+
+.face{
+font-size:120px;
+}
+
+/* CAKE */
+
+.cake{
+font-size:150px;
+cursor:pointer;
+animation:shake 1s infinite alternate;
+}
+
+@keyframes shake{
+to{transform:rotate(3deg)}
+}
+
+/* BOUQUET */
+
+.flowers{
+font-size:170px;
+animation:grow 2s;
+}
+
+@keyframes grow{
+from{
+transform:scale(0);
+}
+to{
+transform:scale(1);
+}
+}
+
+/* TEDDY */
+
+.teddy{
+font-size:180px;
+animation:float 2s infinite;
+}
+
+/* FINAL */
+
+.photo{
+width:min(300px,75vw);
+height:350px;
+object-fit:cover;
+border:10px solid white;
+box-shadow:0 20px 50px #0004;
+margin:20px;
+}
+
+.final{
+font-size:23px;
+line-height:1.6;
+}
+
+/* CONFETTI */
+
+.confetti{
+position:fixed;
+z-index:100;
+font-size:25px;
+animation:drop 3s forwards;
+}
+
+@keyframes drop{
+to{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}
+}
+
+/* HEARTS */
+
+.heart{
+position:fixed;
+font-size:30px;
+animation:heart 3s forwards;
+z-index:100;
+}
+
+@keyframes heart{
+to{
+transform:translateY(-100vh) scale(1.8);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- 1 -->
+
+<section class="scene show" id="one">
+
+<div class="paper"></div>
+
+<div class="content">
+
+<p>A tiny birthday surprise...</p>
+
+<h1>For Eicha ❤️</h1>
+
+<div class="mail" onclick="go('two')">
+💌
+</div>
+
+<p>
+Someone left a letter for you.
+</p>
+
+<button class="btn" onclick="go('two')">
+OPEN IT
+</button>
+
+</div>
+
+</section>
+
+
+<!-- 2 -->
+
+<section class="scene" id="two">
+
+<div class="paper"></div>
+
+<div class="content">
+
+<h1>
+Eicha Baby,
+</h1>
+
+<p>
+Before we begin...
+
+I need you to promise me
+you'll open every surprise. 👀
+</p>
+
+<div class="choices">
+
+<div class="choice" onclick="go('three')">
+💌
+</div>
+
+<div class="choice" onclick="go('three')">
+💐
+</div>
+
+<div class="choice" onclick="go('three')">
+🎁
+</div>
+
+</div>
+
+<p>
+Choose your gift...
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 3 -->
+
+<section class="scene" id="three">
+
+<div class="paper"></div>
+
+<div class="content">
+
+<h1>
+WAIT.
+</h1>
+
+<div class="face">
+🥺
+</div>
+
+<p>
+Do you really want your birthday gift?
+</p>
+
+<button class="btn" onclick="go('four')">
+YES ❤️
+</button>
+
+<button class="btn" onclick="go('no')">
+NO
+</button>
+
+</div>
+
+</section>
+
+
+<!-- NO -->
+
+<section class="scene" id="no">
+
+<div class="paper"></div>
+
+<div class="content">
+
+<div style="font-size:120px">
+😭
+</div>
+
+<h1>
+HOW DARE YOU.
+</h1>
+
+<p>
+I spent all this time making this
+and you clicked NO?!
+
+</p>
+
+<button class="btn" onclick="go('three')">
+FINE. TRY AGAIN ❤️
+</button>
+
+</div>
+
+</section>
+
+
+<!-- 4 -->
+
+<section class="scene" id="four">
+
+<div class="paper"></div>
+
+<div class="content">
+
+<h1>
+HAPPY BIRTHDAY
+</h1>
+
+<h1>
+EICHA BABY ❤️
+</h1>
+
+<div class="cake" onclick="cake()">
+🎂
+</div>
+
+<p id="cakeMsg">
+Tap the cake and make a wish ✨
+</p>
+
+</div>
+
+</section>
+
+
+<!-- 5 -->
+
+<section class="scene" id="five">
+
+<div class="paper"></div>
+
+<div class="content">
+
+<div class="flowers">
+💐
+</div>
+
+<h1>
+Flowers for you 🌷
+</h1>
+
+<p>
+A bouquet for the girl
+who makes ordinary days
+feel a little more beautiful.
+</p>
+
+<button class="btn" onclick="go('six')">
+NEXT SURPRISE
+</button>
+
+</div>
+
+</section>
+
+
+<!-- 6 -->
+
+<section class="scene" id="six">
+
+<div class="paper"></div>
+
+<div class="content">
+
+<div class="teddy">
+🧸
+</div>
+
+<h1>
+Teddy Hug!
+</h1>
+
+<p>
+This teddy has been assigned
+one important job:
+
+to give Eicha a hug
+whenever I can't. ❤️
+</p>
+
+<button class="btn" onclick="go('seven')">
+OPEN THE LAST GIFT 🎁
+</button>
+
+</div>
+
+</section>
+
+
+<!-- 7 -->
+
+<section class="scene" id="seven">
+
+<div class="paper"></div>
+
+<div class="content">
+
+<div style="
+font-size:190px;
+cursor:pointer;
+animation:float 2s infinite"
+onclick="final()">
+🎁
+</div>
+
+<h1>
+Your actual gift...
+</h1>
+
+<p>
+Okay okay...
+tap it. 👀
+</p>
+
+</div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section class="scene" id="sevenFinal">
+
+<div class="paper"></div>
+
+<div class="content">
+
+<h1>
+Happy Birthday,
+<br>
+My Eicha Baby ❤️
+</h1>
+
+<img src="eicha.jpg" class="photo">
+
+<p class="final">
+
+You are so incredibly precious to me.
+
+I hope you know that your smile,
+your presence,
+your little habits,
+your beautiful heart —
+all of it means more to me
+than I can put into words.
+
+I'm sorry for the moments
+when I didn't make you feel
+as loved as you deserve.
+
+But today I want you to remember
+one thing:
+
+You are loved.
+You are valued.
+You are special.
+
+And you will always have
+a very special place
+in my heart.
+
+Happy Birthday, my love. ❤️
+
+</p>
+
+</div>
+
+</section>
+
+
+<script>
+
+function go(id){
+
+document.querySelectorAll(".scene")
+.forEach(x=>x.classList.remove("show"));
+
+document.getElementById(id)
+.classList.add("show");
+
+}
+
+function cake(){
+
+document.getElementById("cakeMsg")
+.innerHTML="✨ WISH MADE ✨";
+
+confetti();
+
+setTimeout(()=>{
+go("five");
+},1500);
+
+}
+
+function final(){
+
+confetti();
+
+for(let i=0;i<60;i++){
+
+setTimeout(()=>{
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML=
+["❤️","💕","💗","✨","🌸"]
+[Math.floor(Math.random()*5)];
+
+h.style.left=Math.random()*100+"vw";
+h.style.top="90vh";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),3000);
+
+},i*40);
+
+}
+
+setTimeout(()=>{
+go("sevenFinal");
+},900);
+
+}
+
+function confetti(){
+
+for(let i=0;i<100;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.innerHTML=
+["🎉","✨","❤️","🌸","⭐","💕"]
+[Math.floor(Math.random()*6)];
+
+c.style.left=Math.random()*100+"vw";
+c.style.top="-20px";
+
+c.style.animationDelay=
+Math.random()*1+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),4000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
